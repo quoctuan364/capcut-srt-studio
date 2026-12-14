@@ -1,49 +1,29 @@
-<div align="center">
+# CapCut Auto-SRT Studio
 
-# CapCut Auto-SRT Studio v2.0
+Công cụ chạy hoàn toàn trên trình duyệt để chia kịch bản tiếng Việt thành file phụ đề `.SRT` / `.VTT`, căn chữ trực tiếp trên video dọc 9:16 và xuất file kéo vào CapCut. Không cần cài phần mềm, không gửi file lên server.
 
-**Công cụ biên tập phụ đề tiếng Việt chạy 100% trên trình duyệt: tự động ngắt nhịp chuẩn TikTok/Reels, Import & chỉnh mốc `.SRT / .VTT`, nạp Video/Audio thật vào khung 9:16 và xuất file kéo thẳng vào CapCut.**
+**Mở dùng trực tiếp:** https://quoctuan364.github.io/capcut-srt-studio/
 
-[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-OPEN_STUDIO_NOW-10B981?style=for-the-badge&labelColor=090C12)](https://quoctuan364.github.io/capcut-srt-studio/)
-[![Zero Dependencies](https://img.shields.io/badge/ARCHITECTURE-100%25_CLIENT_SIDE-0F172A?style=for-the-badge&labelColor=10B981)](https://github.com/quoctuan364/capcut-srt-studio)
-[![CapCut Ready](https://img.shields.io/badge/EXPORT-.SRT_%7C_.VTT_%7C_.TXT-090C12?style=for-the-badge&labelColor=1F2A3E)](#)
-[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-090C12?style=for-the-badge&labelColor=1F2A3E)](#)
+![Giao diện CapCut Auto-SRT Studio](./preview-v2.png)
 
-*Phát triển bởi [Quốc Tuấn (@quoctuan364)](https://github.com/quoctuan364)*
+## Tính năng chính
 
-</div>
+- **Tự ngắt dòng phụ đề tiếng Việt:** Chia đoạn kịch bản theo số chữ mỗi dòng (4 / 6 / 9 chữ, tránh rớt lẻ 1 chữ cuối câu) và ước lượng thời lượng theo tốc độ đọc (`130–230 WPM`).
+- **Chỉnh sửa timeline `.SRT` / `.VTT`:** Import file phụ đề có sẵn, sửa nội dung từng dòng, dịch toàn bộ timeline (`-0.5s`, `-0.1s`, `+0.1s`, `+0.5s`), tách dòng (`Split`), gộp dòng (`Merge`) và báo cảnh báo khi tốc độ đọc quá nhanh (`CPS > 20`).
+- **Xem trước trực tiếp trên video/audio thật:** Kéo thả video dọc hoặc file thu âm vào khung 9:16 để đối chiếu chữ với tiếng nói, có thanh tua, tốc độ phát `0.75x / 1.0x / 1.25x`, phím `Space` tạm dừng và khung Safe Zone của TikTok/Reels.
+- **Teleprompter & lưu nháp tự động:** Chế độ máy nhắc chữ toàn màn hình (có lật gương) để quay điện thoại, tự lưu kịch bản đang làm vào `localStorage`.
+- **Xuất file nhanh:** Xuất `.SRT`, `.VTT` hoặc `.TXT` sạch dùng ngay trong CapCut PC.
 
----
+## Chạy offline trên máy
 
-## Live Demo Trực Tuyến
+Không cần build hay cài thư viện:
 
-Mở và sử dụng ngay trên trình duyệt (không cần cài đặt, không upload dữ liệu ra ngoài):
-- **https://quoctuan364.github.io/capcut-srt-studio/**
+```bash
+git clone https://github.com/quoctuan364/capcut-srt-studio.git
+```
 
-![CapCut Auto-SRT Studio v2.0 — 3-Column Cinema NLE Workspace](./preview-v2.png)
-
----
-
-## Tính Năng Mới ở Phiên Bản v2.0
-
-1. **Nạp Video / Audio Thật vào Khung 9:16 (Drag & Drop Media):**
-   - Kéo thả trực tiếp video quay dọc hoặc file thu âm vào màn hình mô phỏng để căn chữ ngay trên video thật.
-   - Hỗ trợ thanh tua (Scrub Bar), tốc độ phát `0.75x / 1.0x / 1.25x`, phím tắt `Space`, Safe Zone 9:16 và chọn vị trí phụ đề (Dưới / Giữa / Trên).
-2. **Import & Biên Tập Timeline `.SRT / .VTT` Chuyên Sâu:**
-   - Nhập file `.SRT` hoặc `.VTT` có sẵn để sửa lỗi chính tả và đồng bộ lại thời gian.
-   - **Time-Shift toàn bộ timeline** (`-0.5s`, `-0.1s`, `+0.1s`, `+0.5s`), chỉnh trực tiếp giây bắt đầu/kết thúc từng dòng, **Tách đôi (`Split`)**, **Gộp dòng (`Merge`)**, và **cảnh báo tốc độ đọc (CPS > 20)** giúp phụ đề không bị trôi quá nhanh.
-3. **Thuật Toán Ngắt Nhịp Tiếng Việt & Viral Hook Analyzer:**
-   - Tự chia dòng theo nhịp ngắt câu (4 / 6 / 9 từ, chống lẻ 1 từ cuối dòng) theo tốc độ nói `130–230 WPM`.
-   - Chấm điểm câu mở đầu 3 giây kèm thanh tiến độ và gợi ý sửa Hook.
-4. **Tự Động Lưu Nháp (`localStorage`) & Teleprompter Toàn Màn Hình:**
-   - Không lo mất kịch bản khi tải lại trang; hỗ trợ 3 mẫu kịch bản nhanh (`Tech`, `Review`, `Story`) và máy nhắc chữ lật gương.
-
----
-
-## Cách Chạy Cục Bộ Trên Windows
-
-Nháy đúp file `start-capcut.bat` (hoặc mở trực tiếp `index.html` trên trình duyệt).
+Mở trực tiếp file `index.html` bằng trình duyệt (hoặc nhấp đúp `start-capcut.bat` trên Windows).
 
 ## Giấy phép
 
-MIT License — [@quoctuan364](https://github.com/quoctuan364).
+MIT License.
